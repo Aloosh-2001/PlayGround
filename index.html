@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101613" />
+  <title>ROYAL STRIKE — Tactical FPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="world"></canvas>
+    <div id="vignette"></div>
+    <div id="menu" class="screen">
+      <header class="brand"><div class="brand-mark"><span>R</span></div><div><div class="brand-name">ROYAL <b>STRIKE</b></div><div class="brand-sub">TACTICAL COMBAT DIVISION <span>•</span> EST. 2041</div></div></header>
+      <div class="menu-content">
+        <div class="eyebrow"><i></i> DEPLOYMENT READY <span>SECTOR 07 / NORTH AFRICA</span></div>
+        <h1>OWN THE<br><em>BATTLEFIELD.</em></h1>
+        <p class="intro">An hostile force has occupied the outpost.<br>Move in, take control, and leave no one standing.</p>
+        <div class="mode-heading">SELECT MISSION <span>01 — 03</span></div>
+        <div class="mode-list">
+          <button class="mode-card active" data-mode="survival"><span class="mode-icon">⌖</span><span><strong>SURVIVAL</strong><small>Hold the outpost. Survive the waves.</small></span><span class="mode-arrow">↗</span></button>
+          <button class="mode-card" data-mode="tdm"><span class="mode-icon">⚑</span><span><strong>TEAM DEATHMATCH</strong><small>First squad to 20 eliminations wins.</small></span><span class="mode-arrow">↗</span></button>
+          <button class="mode-card" data-mode="training"><span class="mode-icon">◎</span><span><strong>FIRING RANGE</strong><small>Zero in. No pressure, all weapons.</small></span><span class="mode-arrow">↗</span></button>
+        </div>
+        <div class="loadout-row"><div class="loadout-label"><span>FIELD LOADOUT</span><small>SELECT PRIMARY</small></div><div class="weapon-options"><button class="weapon-option selected" data-weapon="rifle">01 <b>AR-4</b></button><button class="weapon-option" data-weapon="smg">02 <b>VTX-9</b></button><button class="weapon-option" data-weapon="sniper">03 <b>M-98</b></button><button class="weapon-option" data-weapon="shotgun">04 <b>BREACH</b></button><button class="weapon-option" data-weapon="pistol">05 <b>MK23</b></button></div></div>
+        <button id="deploy" class="deploy"><span>DEPLOY TO BATTLE</span><b>→</b></button>
+        <div class="controls-hint"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>MOUSE</kbd> AIM</span><span><kbd>SPACE</kbd> JUMP</span><span><kbd>SHIFT</kbd> SPRINT</span></div>
+      </div>
+      <footer class="menu-footer"><span>RS // FIELD OPERATIONS</span><span>BUILD 1.08.41 <i>●</i> ONLINE</span></footer>
+    </div>
+    <div id="hud" class="hidden">
+      <div class="top-bar"><div class="objective"><span class="obj-icon">⌖</span><div><small id="mission-label">OPERATION: LAST STAND</small><b id="objective-text">ELIMINATE HOSTILES</b></div></div><div class="match-info"><span id="wave-label">WAVE <b>01</b></span><i></i><span id="timer">00:00</span><i></i><span>SECTOR <b>07</b></span></div><button id="pause-btn" aria-label="Pause">Ⅱ</button></div>
+      <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div id="hitmarker">✕</div><div id="damage-flash"></div><div id="toast"></div>
+      <div class="bottom-left"><div class="status-label">OPERATOR <span>LVL <b id="level">01</b></span></div><div class="health-row"><span class="health-icon">+</span><div class="meter"><div id="health-fill"></div></div><b id="health-number">100</b></div><div class="armor-row"><span>ARMOR</span><div class="meter"><div id="armor-fill"></div></div><b id="armor-number">60</b></div><div class="stats-row"><span>ELIMS <b id="kills">00</b></span><span>XP <b id="xp">000</b></span><span>¢ <b id="coins">000</b></span></div></div>
+      <div class="bottom-right"><div class="weapon-readout"><div><small id="weapon-class">ASSAULT RIFLE</small><strong id="weapon-name">AR-4 <span>◆</span></strong></div><div class="ammo"><b id="ammo">30</b><i>/</i><span id="reserve">120</span></div></div><div class="weapon-switch"><span><kbd>1</kbd> AR-4</span><span><kbd>2</kbd> VTX-9</span><span><kbd>3</kbd> M-98</span><span><kbd>4</kbd> BRCH</span><span><kbd>5</kbd> MK23</span></div><div class="reload-indicator" id="reload-indicator">RELOADING <span>···</span></div></div>
+      <div id="boss-bar" class="boss-bar hidden"><div><span>HIGH VALUE TARGET</span><b id="boss-name">WARLORD</b></div><div class="boss-meter"><i id="boss-fill"></i></div></div>
+      <div class="mobile-controls" id="mobile-controls"><div id="joystick" class="joystick"><div class="joy-ring"><i id="joy-knob"></i></div></div><div id="aim-zone"></div><div class="mobile-actions"><button id="touch-fire" class="touch-fire">FIRE</button><button id="touch-aim">◉</button><button id="touch-reload">↻</button><button id="touch-jump">↑</button><button id="touch-crouch">⌄</button><button id="touch-sprint">»</button><button id="touch-next">⇄</button></div></div>
+      <div id="pause-screen" class="overlay hidden"><div class="pause-panel"><div class="eyebrow"><i></i> FIELD OPERATIONS</div><h2>MISSION<br><em>PAUSED.</em></h2><button id="resume" class="deploy"><span>RESUME MISSION</span><b>→</b></button><button id="restart" class="secondary-button">RESTART MISSION</button><button id="exit-menu" class="secondary-button">RETURN TO BASE</button><div class="settings"><label>SENSITIVITY <input id="sensitivity" type="range" min="0.5" max="2.5" step="0.1" value="1"><b id="sens-value">1.0×</b></label><label>MASTER VOLUME <input id="volume" type="range" min="0" max="1" step="0.05" value="0.35"><b id="volume-value">35%</b></label><label>VISUAL QUALITY <select id="quality"><option value="low">LOW</option><option value="medium" selected>MEDIUM</option><option value="high">HIGH</option></select></label></div></div></div>
+      <div id="end-screen" class="overlay hidden"><div class="pause-panel end-panel"><div class="eyebrow"><i></i> MISSION REPORT</div><h2 id="end-title">SECTOR<br><em>SECURED.</em></h2><p id="end-copy">The outpost is back in friendly hands.</p><div class="end-stats"><span>ELIMINATIONS <b id="end-kills">0</b></span><span>REWARD <b id="end-reward">+250 XP</b></span></div><button id="play-again" class="deploy"><span>DEPLOY AGAIN</span><b>→</b></button><button id="end-menu" class="secondary-button">RETURN TO BASE</button></div></div>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
